@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egzamin Teoretyczny na Prawo Jazdy</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Nowy główny nagłówek nad kontenerem */
+        .main-header-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .main-header-title span {
+            color: var(--primary-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .question-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 16px 20px;
+            text-align: left;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            background-color: #eff6ff;
+        }
+
+        .option-btn:active {
+            transform: scale(0.995);
+        }
+
+        /* Ekrany stanu i statusu */
+        .status-section {
+            display: none;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .input-group {
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Sekcja prezentacji wyników */
+        .results-box {
+            width: 100%;
+            max-width: 450px;
+            background-color: #f8fafc;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .result-line {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .result-line:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .result-value {
+            font-weight: 700;
+        }
+
+        .status-badge {
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .status-zdane {
+            background-color: #dcfce7;
+            color: var(--success-color);
+        }
+
+        .status-niezdane {
+            background-color: #fee2e2;
+            color: var(--danger-color);
+        }
+
+        .countdown-timer {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--danger-color);
+            background: #fff5f5;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px dashed var(--danger-color);
+            margin: 15px 0;
+        }
+
+        .action-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .player-info {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: #eff6ff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        @media (max-width: 600px) {
+            .main-header-title { font-size: 1.5rem; }
+            .container { padding: 20px; }
+            .question-text { font-size: 1.15rem; }
+            .option-btn { padding: 14px 16px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-header-title">
+        Egzamin Teoretyczny Na KAT.B | <span>CoreRP</span>
+    </div>
+
+    <div class="container">
+        
+        <div id="login-screen" class="status-section" style="display: flex;">
+            <header style="width: 100%;">
+                <h1>Rejestracja Arkusza</h1>
+                <p style="color: var(--text-muted); text-align: center;">Podaj swój nick z Roblox, aby wygenerować test</p>
+            </header>
+            <div class="input-group">
+                <label for="roblox-nick">Nick z Roblox:</label>
+                <input type="text" id="roblox-nick" class="input-field" placeholder="Wpisz nick..." autocomplete="off">
+            </div>
+            <button class="action-btn" onclick="submitLogin()">Rozpocznij Egzamin</button>
+        </div>
+
+        <div id="quiz-screen" class="status-section">
+            <header style="width: 100%;">
+                <h1>Egzamin w toku</h1>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar" class="progress-bar-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">Pytanie 1 z 10</span>
+                </div>
+            </header>
+            <main class="question-section" style="width: 100%; text-align: left;">
+                <p id="question-text" class="question-text">Ładowanie pytania...</p>
+                <div id="options-container" class="options-list"></div>
+            </main>
+        </div>
+
+        <div id="result-screen" class="status-section">
+            <header style="width: 100%;">
+                <h1>Wynik Egzaminu</h1>
+            </header>
+            
+            <div class="results-box">
+                <div class="result-line">
+                    <span>Nick:</span>
+                    <span id="res-nick" class="result-value">-</span>
+                </div>
+                <div class="result-line">
+                    <span>Poprawne odpowiedzi:</span>
+                    <span id="res-points" class="result-value">0/10</span>
+                </div>
+                <div class="result-line">
+                    <span>Wynik:</span>
+                    <span id="res-percent" class="result-value">0%</span>
+                </div>
+                <div class="result-line">
+                    <span>Status:</span>
+                    <span id="res-status" class="status-badge">-</span>
+                </div>
+            </div>
+
+            <div id="result-lock-notice" style="display: none; color: var(--danger-color); font-weight: 600; margin-bottom: 10px;">
+                Twój nick został zablokowany na 1 godzinę!
+            </div>
+            <button class="action-btn" onclick="handleResultContinue()">Kontynuuj</button>
+        </div>
+
+        <div id="lock-screen" class="status-section">
+            <header style="width: 100%;">
+                <h1>Dostęp Zablokowany</h1>
+            </header>
+            <div id="lock-player-display" class="player-info">Gracz: -</div>
+            <p style="color: var(--text-main); max-width: 500px; line-height: 1.6; margin-top: 10px;">
+                Nie zdałeś poprzedniego egzaminu (wymagane 70%). Kolejna próba będzie możliwa za:
+            </p>
+            <div id="lock-timer" class="countdown-timer">00 min 00 sek</div>
+            <button class="action-btn" style="background-color: var(--text-muted);" onclick="changeUserFromLockout()">Zmień Nick / Wróć</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Pula pytań tekstowych jednokrotnego wyboru
+        const MASTER_QUESTION_POOL = [
+            { question: "Na skrzyżowaniu równorzędnym pojazd nadjeżdża z Twojej prawej strony. Kto ma pierwszeństwo?", options: [{text: "Pojazd z prawej strony.", isCorrect: true}, {text: "Ja, ponieważ jadę prosto.", isCorrect: false}, {text: "Pojazd, który porusza się szybciej.", isCorrect: false}] },
+            { question: "Widzisz pionowy znak A-7 'Ustąp pierwszeństwa'. Komu musisz ustąpić przejazdu?", options: [{text: "Pojazdom poruszającym się drogą poprzeczną z pierwszeństwem.", isCorrect: true}, {text: "Tylko pojazdom komunikacji miejskiej.", isCorrect: false}, {text: "Nikomu, jeśli na skrzyżowaniu nie ma pieszych.", isCorrect: false}] },
+            { question: "Skręcasz w lewo na skrzyżowaniu bez znaków. Komu ustępujesz pierwszeństwa?", options: [{text: "Pojazdom nadjeżdżającym z naprzeciwka prosto lub skręcającym w prawo.", isCorrect: true}, {text: "Wszystkim pojazdom jadącym za mną.", isCorrect: false}, {text: "Nikomu, manewr skrętu daje mi pierwszeństwo.", isCorrect: false}] },
+            { question: "Czy sygnały świetlne są ważniejsze od znaków drogowych ustalających pierwszeństwo?", options: [{text: "Tak, sygnalizacja świetlna ma pierwszeństwo przed znakami.", isCorrect: true}, {text: "Nie, znaki drogowe pionowe są zawsze ważniejsze.", isCorrect: false}, {text: "Są tak samo ważne, decyduje reguła prawej strony.", isCorrect: false}] },
+            { question: "Kto ma najwyższy priorytet i ważność wydawanych poleceń na drodze?", options: [{text: "Osoba kierująca ruchem (np. policjant).", isCorrect: true}, {text: "Sygnalizacja świetlna działająca automatycznie.", isCorrect: false}, {text: "Znak 'STOP'.", isCorrect: false}] },
+            { question: "Gdzie należy zatrzymać pojazd w przypadku znaku STOP przed torami kolejowymi, gdy nie ma wyznaczonej linii?", options: [{text: "W bezpiecznym miejscu przed torami, zapewniającym dobrą widoczność.", isCorrect: true}, {text: "Dokładnie 20 metrów od najbliższej szyny.", isCorrect: false}, {text: "Nie trzeba się zatrzymywać, jeśli nic nie słychać.", isCorrect: false}] },
+            { question: "Wjeżdżasz na rondo oznaczone wyłącznie znakiem C-12 (brak znaku ustąp pierwszeństwa). Kto ma pierwszeństwo?", options: [{text: "Pojazd wjeżdżający na rondo (nadjeżdża z prawej).", isCorrect: true}, {text: "Pojazdy znajdujące się już na skrzyżowaniu o ruchu okrężnym.", isCorrect: false}, {text: "Pojazd o większej masie własnej.", isCorrect: false}] },
+            { question: "Jaka jest maksymalna dopuszczalna prędkość samochodu osobowego na autostradzie w Polsce?", options: [{text: "140 km/h", isCorrect: true}, {text: "120 km/h", isCorrect: false}, {text: "130 km/h", isCorrect: false}] },
+            { question: "Z jaką maksymalną prędkością wolno poruszać się pojazdem w strefie zamieszkania?", options: [{text: "20 km/h", isCorrect: true}, {text: "30 km/h", isCorrect: false}, {text: "50 km/h", isCorrect: false}] },
+            { question: "Jaka prędkość obowiązuje standardowo w obszarze zabudowanym w Polsce (jeśli znaki nie wskazują inaczej)?", options: [{text: "50 km/h", isCorrect: true}, {text: "60 km/h", isCorrect: false}, {text: "70 km/h", isCorrect: false}] },
+            { question: "Jaka jest maksymalna prędkość na dwujezdniowej drodze ekspresowej dla auta osobowego?", options: [{text: "120 km/h", isCorrect: true}, {text: "100 km/h", isCorrect: false}, {text: "140 km/h", isCorrect: false}] },
+            { question: "Jaka limit prędkości obowiązuje na drodze jednojezdniowej poza obszarem zabudowanym?", options: [{text: "90 km/h", isCorrect: true}, {text: "100 km/h", isCorrect: false}, {text: "80 km/h", isCorrect: false}] },
+            { question: "Z jaką maksymalną prędkością wolno holować inny pojazd mechaniczny w obszarze zabudowanym?", options: [{text: "30 km/h", isCorrect: true}, {text: "50 km/h", isCorrect: false}, {text: "20 km/h", isCorrect: false}] },
+            { question: "Z jaką maksymalną prędkością wolno holować pojazd poza obszarem zabudowanym?", options: [{text: "60 km/h", isCorrect: true}, {text: "70 km/h", isCorrect: false}, {text: "80 km/h", isCorrect: false}] },
+            { question: "Czy wolno wyprzedzać inny pojazd bezpośrednio przed lub na przejściu dla pieszych bez sygnalizacji świetlnej?", options: [{text: "Nie, jest to bezwzględnie zabronione.", isCorrect: true}, {text: "Tak, jeśli prędkość nie przekracza 30 km/h.", isCorrect: false}, {text: "Tak, pod warunkiem, że na przejściu nie ma pieszych.", isCorrect: false}] },
+            { question: "W jakiej minimalnej odległości od przejścia dla pieszych wolno zaparkować pojazd na drodze dwukierunkowej?", options: [{text: "10 metrów przed przejściem.", isCorrect: true}, {text: "5 metrów przed przejściem.", isCorrect: false}, {text: "2 metry za przejściem w każdym przypadku.", isCorrect: false}] },
+            { question: "Czy wolno cofać pojazdem na drodze ekspresowej lub autostradzie?", options: [{text: "Nie, cofanie na tego typu drogach jest surowo zabronione.", isCorrect: true}, {text: "Tak, wyłącznie po pasie awaryjnym.", isCorrect: false}, {text: "Tak, jeśli minęliśmy zjazd i włączymy światła awaryjne.", isCorrect: false}] },
+            { question: "Kiedy należy włączyć prawy kierunkowskaz podczas jazdy na rondzie klasycznym?", options: [{text: "Tuż przed zjazdem z ronda, na wysokości poprzedzającego zjazdu.", isCorrect: true}, {text: "Przed wjazdem na rondo, sygnalizując zamiar kręcenia kierownicą.", isCorrect: false}, {text: "Przez cały czas jazdy dookoła wyspy.", isCorrect: false}] },
+            { question: "Czy dopuszczalne jest wyprzedzanie na zakręcie oznaczonym znakami ostrzegawczymi?", options: [{text: "Zabrania się wyprzedzania pojazdów silnikowych, chyba że nie przekraczamy linii ciągłej i jedziemy rowerem/motocyklem bez wózka.", isCorrect: true}, {text: "Tak, wolno bez żadnych ograniczeń.", isCorrect: false}, {text: "Tak, ale tylko w warunkach doskonałej widoczności za dnia.", isCorrect: false}] },
+            { question: "Kiedy kierujący pojazdem może włączyć tylne światła przeciwmgłowe?", options: [{text: "Gdy widoczność spada poniżej 50 metrów z powodu mgły lub opadów.", isCorrect: true}, {text: "Podczas każdego silnego opadu deszczu w nocy.", isCorrect: false}, {text: "Zawsze, gdy jedzie drogą nieoświetloną w lesie.", isCorrect: false}] },
+            { question: "Czy wolno wykonywać manewr zawracania w tunelu?", options: [{text: "Nie, w tunelu zawracanie jest zabronione przepisami.", isCorrect: true}, {text: "Tak, pod warunkiem zachowania szczególnej ostrożności.", isCorrect: false}, {text: "Tak, jeśli szerokość jezdni na to pozwala.", isCorrect: false}] },
+            { question: "Jaki jest minimalny dopuszczalny bieżnik opony w aucie osobowym, jeśli nie ma wskaźnika TWI?", options: [{text: "1,6 mm", isCorrect: true}, {text: "2,0 mm", isCorrect: false}, {text: "3,0 mm", isCorrect: false}] },
+            { question: "Czy posiadanie sprawnej gaśnicy w samochodzie osobowym zarejestrowanym w Polsce jest obowiązkowe?", options: [{text: "Tak, gaśnica musi znajdować się w miejscu łatwo dostępnym.", isCorrect: true}, {text: "Nie, gaśnica jest jedynie elementem zalecanym.", isCorrect: false}, {text: "Tak, ale tylko w okresie zimowym.", isCorrect: false}] },
+            { question: "Który z wymienionych elementów wyposażenia auta jest w 100% obowiązkowy w Polsce?", options: [{text: "Trójkąt ostrzegawczy z homologacją.", isCorrect: true}, {text: "Apteczka pierwszej pomocy.", isCorrect: false}, {text: "Linka holownicza i koło zapasowe.", isCorrect: false}] },
+            { question: "Kiedy nowy samochód osobowy prosto z salonu musi przejść pierwsze okresowe badanie techniczne?", options: [{text: "Przed upływem 3 lat od dnia pierwszej rejestracji.", isCorrect: true}, {text: "Dokładnie po upływie 1 roku.", isCorrect: false}, {text: "Przed upływem 5 lat.", isCorrect: false}] },
+            { question: "Jaki jest dopuszczalny limit stężenia alkoholu we krwi kierowcy w Polsce (stan po użyciu)?", options: [{text: "Poniżej 0,2 promila (0,1 mg/l w wydychanym powietrzu).", isCorrect: true}, {text: "Do 0,5 promila.", isCorrect: false}, {text: "Nie ma limitu, kierowca musi mieć zawsze 0,0 promila.", isCorrect: false}] },
+            { question: "Czy wolno trzymać telefon komórkowy w dłoni podczas oczekiwania na zielone światło na skrzyżowaniu?", options: [{text: "Nie, postój na czerwonym świetle to wciąż uczestnictwo w ruchu.", isCorrect: true}, {text: "Tak, ponieważ pojazd fizycznie nie jedzie.", isCorrect: false}, {text: "Tak, o ile mamy włączony hamulec ręczny.", isCorrect: false}] },
+            { question: "Co oznacza żółte ciągłe światło na sygnalizatorze?", options: [{text: "Zakaz wjazdu, chyba że pojazd jest tak blisko, że nie może zatrzymać się bezpiecznie.", isCorrect: true}, {text: "Nakaz gwałtownego przyspieszenia.", isCorrect: false}, {text: "Informację, że można jechać bez ograniczeń.", isCorrect: false}] },
+            { question: "Pionowy niebieski znak z białą strzałką skierowaną ku górze oznacza:", options: [{text: "Drogę jednokierunkową.", isCorrect: true}, {text: "Nakaz jazdy na wprost na najbliższym skrzyżowaniu.", isCorrect: false}, {text: "Początek autostrady.", isCorrect: false}] },
+            { question: "Jaki element bezpieczeństwa instaluje się bezpośrednio przy torowiskach kolejowych bez zapór?", options: [{text: "Krzyż świętego Andrzeja.", isCorrect: true}, {text: "Znak 'Koniec pierwszeństwa'.", isCorrect: false}, {text: "Sygnalizator S-2 ze strzałką.", isCorrect: false}] },
+            { question: "Kto ma bezwzględne pierwszeństwo i może korzystać z całej szerokości drogi w strefie zamieszkania?", options: [{text: "Pieszy.", isCorrect: true}, {text: "Pojazdy uprzywilejowane i autobusy miejskie.", isCorrect: false}, {text: "Kierowca jadący z prędkością poniżej 20 km/h.", isCorrect: false}] },
+            { question: "Czy zapalona zielona strzałka warunkowa (sygnalizator S-2) pozwala na skręt bez zatrzymania auta?", options: [{text: "Nie, należy bezwzględnie zatrzymać się przed sygnalizatorem.", isCorrect: true}, {text: "Tak, o ile na przejściu nie ma pieszych.", isCorrect: false}, {text: "Tak, jeśli poruszamy się płynnie.", isCorrect: false}] },
+            { question: "Gdzie producent umieszcza fabryczne informacje o prawidłowym ciśnieniu w oponach?", options: [{text: "Na klapce wlewu paliwa, słupku drzwi kierowcy lub w instrukcji obsługi.", isCorrect: true}, {text: "Na tarczy hamulcowej lub felgach.", isCorrect: false}, {text: "W dowodzie rejestracyjnym pod pozycją G.", isCorrect: false}] },
+            { question: "Co należy zrobić, gdy kierowca nadjeżdżający z naprzeciwka oślepia nas światłami drogowymi?", options: [{text: "Skierować wzrok na prawą krawędź jezdni lub linię skrajną i zwolnić.", isCorrect: true}, {text: "Włączyć własne światła drogowe w celu odwetu.", isCorrect: false}, {text: "Gwałtownie zahamować bez ostrzeżenia.", isCorrect: false}] },
+            { question: "Czy dozwolone jest zatrzymanie pojazdu na wiadukcie w celu wysadzenia pasażera?", options: [{text: "Nie, zatrzymywanie się na mostach, wiaduktach i estakadach jest zabronione.", isCorrect: true}, {text: "Tak, o ile czas postoju nie przekracza 1 minuty.", isCorrect: false}, {text: "Tak, pod warunkiem włączenia świateł pozycyjnych.", isCorrect: false}] },
+            { question: "W jakich godzinach w Polsce istnieje obowiązek jazdy na światłach mijania lub do jazdy dziennej?", options: [{text: "Przez całą dobę, niezależnie od pory roku i dnia.", isCorrect: true}, {text: "Od zmierzchu do świtu.", isCorrect: false}, {text: "Tylko w okresie od jesieni do wiosny.", isCorrect: false}] },
+            { question: "Czy pieszy wchodzący na przejście ma pierwszeństwo przed nadjeżdżającym tramwajem?", options: [{text: "Nie, tramwaj ma pierwszeństwo przed pieszym wchodzącym na pasy.", isCorrect: true}, {text: "Tak, pieszy ma zawsze pierwszeństwo przed każdym pojazdem.", isCorrect: false}, {text: "Decyduje to, kto pierwszy znajdzie się na torowisku.", isCorrect: false}] },
+            { question: "O czym informuje pulsujący, pojedynczy żółty sygnał na skrzyżowaniu?", options: [{text: "Ostrzega o niebezpieczeństwie i wyłączeniu sygnalizacji - należy stosować się do znaków drogowych.", isCorrect: true}, {text: "Oznacza nakaz natychmiastowego zatrzymania pojazdu.", isCorrect: false}, {text: "Sygnalizuje awarię świateł we wszystkich kierunkach świata.", isCorrect: false}] },
+            { question: "Czy pasażerowie jadący na tylnej kanapie mają obowiązek zapinania pasów?", options: [{text: "Tak, jeśli auto posiada pasy bezpieczeństwa, każdy pasażer musi je zapiąć.", isCorrect: true}, {text: "Nie, obowiązek dotyczy tylko osób siedzących z przodu.", isCorrect: false}, {text: "Tylko wtedy, gdy pojazd jedzie po autostradzie.", isCorrect: false}] },
+            { question: "W jakiej odległości za pojazdem należy ustawić trójkąt ostrzegawczy na autostradzie?", options: [{text: "100 metrów za pojazdem.", isCorrect: true}, {text: "30-50 metrów za pojazdem.", isCorrect: false}, {text: "Bezpośrednio na tylnej szybie pojazdu.", isCorrect: false}] },
+            { question: "Gdzie umieszcza się trójkąt ostrzegawczy podczas awarii w obszarze zabudowanym?", options: [{text: "Za pojazdem lub na nim, na wysokości nie większej niż 1 metr.", isCorrect: true}, {text: "Dokładnie 30 metrów za pojazdem na środku pasa.", isCorrect: false}, {text: "W odległości 50 metrów od krawędzi jezdni.", isCorrect: false}] },
+            { question: "Widzisz w lusterku pojazd uprzywilejowany emitujący sygnały błyskowe i dźwiękowe. Twój obowiązek to:", options: [{text: "Ułatwić mu przejazd poprzez zjechanie do krawędzi, a w razie potrzeby zatrzymanie się.", isCorrect: true}, {text: "Przyspieszyć, by nie blokować mu drogi przed nami.", isCorrect: false}, {text: "Jechać stałym tempem bez zmiany pozycji na pasie.", isCorrect: false}] },
+            { question: "Czy dozwolone jest wyprzedzanie na przejazdach kolejowych oraz bezpośrednio przed nimi?", options: [{text: "Nie, wyprzedzanie w tych miejscach jest surowo zabronione.", isCorrect: true}, {text: "Tak, jeśli wyprzedzamy powolny pojazd rolniczy.", isCorrect: false}, {text: "Tak, jeśli rogatki są całkowicie uniesione do góry.", isCorrect: false}] },
+            { question: "Kto ma pierwszeństwo na skrzyżowaniu równorzędnym: samochód osobowy czy tramwaj?", options: [{text: "Tramwaj ma pierwszeństwo bez względu na to, z której strony nadjeżdża.", isCorrect: true}, {text: "Samochód osobowy, jeśli nadjeżdża z prawej strony tramwaju.", isCorrect: false}, {text: "Pojazd, który porusza się po szerszej drodze asfaltowej.", isCorrect: false}] },
+            { question: "Której z linii wyznaczonych na jezdni nie wolno przekraczać pod groźbą mandatu?", options: [{text: "Linii ciągłej (pojedynczej lub podwójnej).", isCorrect: true}, {text: "Linii przerywanej krótkiej.", isCorrect: false}, {text: "Linii krawędziowej naprowadzającej.", isCorrect: false}] },
+            { question: "Kiedy wolno użyć sygnału dźwiękowego (klaksonu) wewnątrz obszaru zabudowanego?", options: [{text: "Tylko w sytuacji bezpośredniego zagrożenia lub niebezpieczeństwa.", isCorrect: true}, {text: "W celu popędzenia kierowcy, który rusza zbyt wolno ze świateł.", isCorrect: false}, {text: "Podczas witania znajomego pieszego na chodniku.", isCorrect: false}] },
+            { question: "Czy usterka polegająca na braku możliwości otwarcia drzwi od zewnątrz dyskwalifikuje auto na przeglądzie?", options: [{text: "Tak, zamki i drzwi muszą zapewniać bezpieczną ewakuację i dostęp.", isCorrect: true}, {text: "Nie, to usterka estetyczna niewpływająca na trakcję.", isCorrect: false}, {text: "Nie, pod warunkiem, że działają szyby elektryczne.", isCorrect: false}] },
+            { question: "Autobus sygnalizuje zamiar włączenia się do ruchu z przystanku w obszarze zabudowanym. Co robi?", options: [{text: "Zmniejszam prędkość lub zatrzymuję się, umożliwiając mu bezpieczny manewr.", isCorrect: true}, {text: "Przyspieszam dynamicznie i używam klaksonu.", isCorrect: false}, {text: "Ignoruję go, autobus nie ma pierwszeństwa podczas włączania się do ruchu.", isCorrect: false}] },
+            { question: "Co należy zrobić niezwłocznie po awarii auta na drodze ekspresowej?", options: [{text: "Zjechać na pas awaryjny, włączyć światła awaryjne i wystawić trójkąt 100 metrów za pojazdem.", isCorrect: true}, {text: "Zatrzymać się na lewym pasie i otworzyć maskę samochodu.", isCorrect: false}, {text: "Zostawić auto bez świateł i przejść za barierki energochłonne.", isCorrect: false}] },
+            { question: "Czy wolno holować niesprawny samochód za pomocą linki giętkiej, jeśli ma uszkodzone hamulce?", options: [{text: "Nie, przy niesprawnym układzie hamulcowym holowanie na lince jest zabronione.", isCorrect: true}, {text: "Tak, o ile zachowamy odległość 6 metrów.", isCorrect: false}, {text: "Tak, pod warunkiem jazdy z włączonymi światłami awaryjnymi.", isCorrect: false}] },
+            { question: "Jakie dokumenty tożsamości pozwalają policji sprawdzić uprawnienia kierowcy w bazie CEPiK?", options: [{text: "Dowód osobisty, paszport lub cyfrowy dokument w aplikacji mObywatel.", isCorrect: true}, {text: "Papierowe potwierdzenie ubezpieczenia OC.", isCorrect: false}, {text: "Fizyczna karta pojazdu.", isCorrect: false}] },
+            { question: "Policjant kierujący ruchem na skrzyżowaniu podnosi rękę pionowo do góry. Co oznacza ten sygnał?", options: [{text: "Zakaz wjazdu na skrzyżowanie dla wszystkich - odpowiednik żółtego światła.", isCorrect: true}, {text: "Nakaz skrętu w prawo dla pojazdów osobowych.", isCorrect: false}, {text: "Zezwolenie na wjazd dla pojazdów uprzywilejowanych.", isCorrect: false}] }
+        ];
+
+        let activeExamSheet = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let countdownInterval = null;
+        let currentNick = "";
+
+        // Węzły DOM
+        const loginScreen = document.getElementById('login-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const lockScreen = document.getElementById('lock-screen');
+        
+        const nickInput = document.getElementById('roblox-nick');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        // Automatyczne wczytanie zapisanego użytkownika
+        window.onload = function() {
+            const savedNick = localStorage.getItem('last_roblox_nick');
+            if (savedNick) {
+                nickInput.value = savedNick;
+            }
+        };
+
+        // Algorytm losujący Fishera-Yatesa
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Generowanie zbalansowanego arkusza 10 pytań
+        function generateExamSheet() {
+            let poolCopy = JSON.parse(JSON.stringify(MASTER_QUESTION_POOL));
+            shuffleArray(poolCopy);
+            
+            let selectedQuestions = poolCopy.slice(0, 10);
+            
+            selectedQuestions.forEach(q => {
+                shuffleArray(q.options);
+            });
+            
+            return selectedQuestions;
+        }
+
+        // Walidacja logowania użytkownika i weryfikacja blokad
+        function submitLogin() {
+            const nick = nickInput.value.trim();
+            
+            if (nick === "") {
+                alert("Pole tekstowe nie może być puste! Wpisz swój nick z Roblox.");
+                return;
+            }
+
+            currentNick = nick;
+            localStorage.setItem('last_roblox_nick', currentNick);
+
+            if (checkLockoutForUser(currentNick)) {
+                return;
+            }
+
+            activeExamSheet = generateExamSheet();
+            currentQuestionIndex = 0;
+            score = 0;
+
+            loginScreen.style.display = 'none';
+            quizScreen.style.display = 'flex';
+            loadQuestion();
+        }
+
+        // Sprawdzanie ważności blokad czasowych w localStorage
+        function checkLockoutForUser(nick) {
+            const lockUntil = localStorage.getItem(`exam_lock_${nick}`);
+            if (lockUntil) {
+                const now = new Date().getTime();
+                const timeLeft = parseInt(lockUntil) - now;
+
+                if (timeLeft > 0) {
+                    activateLockoutScreen(nick, timeLeft);
+                    return true;
+                } else {
+                    localStorage.removeItem(`exam_lock_${nick}`);
+                }
+            }
+            return false;
+        }
+
+        // Ekran aktywnego odliczania blokady (Lockout)
+        function activateLockoutScreen(nick, initialTimeLeft) {
+            loginScreen.style.display = 'none';
+            quizScreen.style.display = 'none';
+            resultScreen.style.display = 'none';
+            lockScreen.style.display = 'flex';
+
+            document.getElementById('lock-player-display').innerText = `Gracz: ${nick}`;
+
+            function updateTimerDisplay(ms) {
+                if (ms <= 0) {
+                    clearInterval(countdownInterval);
+                    localStorage.removeItem(`exam_lock_${nick}`);
+                    lockScreen.style.display = 'none';
+                    loginScreen.style.display = 'flex';
+                    return;
+                }
+                const totalSeconds = Math.ceil(ms / 1000);
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                
+                document.getElementById('lock-timer').innerText = 
+                    `${minutes < 10 ? '0' + minutes : minutes} min i ${seconds < 10 ? '0' + seconds : seconds} sek`;
+            }
+
+            updateTimerDisplay(initialTimeLeft);
+
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const lockUntil = parseInt(localStorage.getItem(`exam_lock_${nick}`) || 0);
+                const currentLeft = lockUntil - now;
+                updateTimerDisplay(currentLeft);
+            }, 1000);
+        }
+
+        // Prezentowanie zawartości pojedynczego pytania
+        function loadQuestion() {
+            const currentQuestion = activeExamSheet[currentQuestionIndex];
+            const progressPercent = (currentQuestionIndex / activeExamSheet.length) * 100;
+            
+            progressBar.style.width = `${progressPercent}%`;
+            progressText.innerText = `Pytanie ${currentQuestionIndex + 1} z ${activeExamSheet.length}`;
+
+            questionText.innerText = currentQuestion.question;
+
+            optionsContainer.innerHTML = '';
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.classList.add('option-btn');
+                button.innerText = option.text;
+                button.onclick = () => selectOption(option.isCorrect);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // System rejestracji punktacji
+        function selectOption(isCorrect) {
+            if (isCorrect === true) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeExamSheet.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Renderowanie wyników na ekranie końcowym
+        function showResults() {
+            quizScreen.style.display = 'none';
+            resultScreen.style.display = 'flex';
+
+            const totalQuestions = activeExamSheet.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const isPassed = percentage >= 70;
+
+            document.getElementById('res-nick').innerText = currentNick;
+            document.getElementById('res-points').innerText = `${score}/${totalQuestions}`;
+            document.getElementById('res-percent').innerText = `${percentage}%`;
+            
+            const statusBadge = document.getElementById('res-status');
+            const resultLockNotice = document.getElementById('result-lock-notice');
+
+            if (isPassed) {
+                statusBadge.innerText = "ZDANE";
+                statusBadge.className = "status-badge status-zdane";
+                resultLockNotice.style.display = 'none';
+            } else {
+                statusBadge.innerText = "NIEZDANE";
+                statusBadge.className = "status-badge status-niezdane";
+                resultLockNotice.style.display = 'block';
+                
+                const lockTime = new Date().getTime() + (60 * 60 * 1000);
+                localStorage.setItem(`exam_lock_${currentNick}`, lockTime.toString());
+            }
+        }
+
+        // Obsługa kliknięcia przycisku Kontynuuj na ekranie wyników
+        function handleResultContinue() {
+            resultScreen.style.display = 'none';
+            if (localStorage.getItem(`exam_lock_${currentNick}`)) {
+                checkLockoutForUser(currentNick);
+            } else {
+                loginScreen.style.display = 'flex';
+            }
+        }
+
+        // Zmiana zalogowanego konta z poziomu ekranu aktywnej blokady
+        function changeUserFromLockout() {
+            clearInterval(countdownInterval);
+            lockScreen.style.display = 'none';
+            loginScreen.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
